@@ -4,14 +4,18 @@ name: testfile
 on: push
 
 jobs: 
-  myfirstjob:
-    run-on: ubuntu-latest
-    steps:
-      - name: first
-        run: echo "test"
+    myfirstjob:
+      runs-on: ubuntu-latest
+      steps:
+        - name: first
+          run: echo "test"
 
-  secondjob:
-    run-on: ubuntu-latest
-    steps:
-      - name: file-check
-        run: test-f file.txt
+    secondjob:
+      runs-on: ubuntu-latest
+
+      steps:
+         - name: checkout
+           uses: actions/checkout@v4
+       steps:
+         - name: file-check
+           run: test -f file.txt
