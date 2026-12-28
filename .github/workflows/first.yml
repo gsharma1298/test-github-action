@@ -1,11 +1,17 @@
-# This is a basic workflow to help you get started with Acti
-name: first
 
-on: workflow_dispatch
+name: testfile
 
-jobs:
-  first-job:
-    runs-on: ubuntu-latest
+on: push
+
+jobs: 
+  myfirstjob:
+    run-on: ubuntu-latest
     steps:
-      - name: first-step
-        run: echo "first-github"
+      - name: first
+        run: echo "test"
+
+  secondjob:
+    run-on: ubuntu-latest
+    steps:
+      - name: file-check
+        run: test-f file.txt
